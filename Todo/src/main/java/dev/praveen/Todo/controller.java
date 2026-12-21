@@ -15,7 +15,7 @@ import java.util.List;
 
 public class controller {
     @Autowired
-    private TodoService todoService;
+    private service todoService;
 
     // Path Variable
 
@@ -35,10 +35,7 @@ public class controller {
         return new ResponseEntity<List<Todo>>(todoService.getTodos(), HttpStatus.OK);
     }
 
-    @GetMapping("/page")
-    ResponseEntity<Page<Todo>> getTodosPaged(@RequestParam int page, @RequestParam int size) {
-        return new ResponseEntity<>(todoService.getAllTodosPages(page, size), HttpStatus.OK);
-    }
+
 
 
     @PostMapping("/create")

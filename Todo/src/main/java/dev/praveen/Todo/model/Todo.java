@@ -9,6 +9,7 @@ import jakarta.persistence.Id;
 import lombok.*;
 
 @Entity
+@Data
 public class Todo {
     @Id
     @GeneratedValue

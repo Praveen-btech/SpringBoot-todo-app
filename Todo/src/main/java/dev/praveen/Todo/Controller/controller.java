@@ -1,9 +1,8 @@
-package dev.praveen.Todo;
+package dev.praveen.Todo.Controller;
 
+import dev.praveen.Todo.Service.service;
 import dev.praveen.Todo.model.Todo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +25,7 @@ public class controller {
             return new ResponseEntity<>(createdTodo, HttpStatus.OK);
         } catch (RuntimeException exception) {
 
-            return new ResponseEntity<>((HttpHeaders) null, HttpStatus.NOT_FOUND);
+            return ResponseEntity.notFound().build();
         }
     }
 
@@ -50,7 +49,8 @@ public class controller {
     }
 
     @DeleteMapping("/{id}")
-    void deleteTodoById(@PathVariable long id) {
+    public ResponseEntity<Void> deleteTodoById(@PathVariable Long id) {
         todoService.deleteTodoById(id);
+        return ResponseEntity.noContent().build();
     }
 }

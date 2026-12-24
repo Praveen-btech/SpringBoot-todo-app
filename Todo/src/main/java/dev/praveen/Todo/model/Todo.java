@@ -18,6 +18,6 @@ public class Todo {
     @Schema(name = "title", example = "Complete Spring Boot")
     String title;
 
-    String description;
+
     Boolean isCompleted;
 }

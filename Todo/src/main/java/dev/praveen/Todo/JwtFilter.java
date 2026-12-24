@@ -15,7 +15,12 @@ import java.util.List;
 
 @Component
 public class JwtFilter extends OncePerRequestFilter {
-    private jwtUtil jwtUtil;
+    private final jwtUtil jwtUtil;
+
+    public JwtFilter(jwtUtil jwtUtil) {
+        this.jwtUtil = jwtUtil;
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String headers= request.getHeader("Authorization");
